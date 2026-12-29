@@ -1,6 +1,6 @@
 ---
 name: code-dragon
-description: Render or change a dragon animated entirely in code with three.js, in six materials - neon, paper, flowers, porcelain and gold, graffiti, wall of TVs - also in slow motion, as short vertical films (1080x1920 mp4). No AI video, no Blender, no downloaded models. Use when the user wants the dragon, a new version of it (colours, background, camera, speed), or their own object, character, word or logo in one of these materials.
+description: Render or change a dragon animated entirely in code with three.js, flying through ten worlds - neon, paper, porcelain, balloons, lava, ice, flowers, stardust, graffiti, wall of TVs - as an endless flight of any length or as six short films, also in slow motion, vertical (1080x1920 mp4). No AI video, no Blender, no downloaded models. Use when the user wants the dragon, a new version of it (colours, background, camera, speed), or their own object, character, word or logo in one of these materials.
 ---
 
 # Code Dragon
@@ -29,11 +29,27 @@ On Windows, a few "process not found" lines may appear when Chrome closes. They 
 |---|---|
 | Logo or word, neon | copy `scenes/logo-neon` to `scenes/<name>`, edit `config.js` |
 | Logo or word, porcelain / paper / flowers | copy `scenes/logo-solid` to `scenes/<name>`, edit `config.js` |
-| The dragon, as it is | `scenes/neon`, `origami`, `porcelain`, `flowers`, `graffiti`, `tv` |
-| Dragon in a new material | copy `scenes/grey`, change only the material |
+| The dragon flying, any length, ten worlds | `scenes/fly-neon`, `fly-paper`, `fly-porcelain`, `fly-balloons`, `fly-lava`, `fly-ice`, `fly-flowers`, `fly-stardust`, `fly-graffiti`, `fly-tv` |
+| Several worlds in one video | section "Cut between worlds" below |
+| The dragon in a 5 s film with a roar | `scenes/neon`, `origami`, `porcelain`, `flowers`, `graffiti`, `tv` |
+| Flying dragon in a new world | add an `S.<name>` to `lib/worlds.js`, copy a `scenes/fly-*` folder, set `window.STYLE` |
+| Dragon film in a new material | copy `scenes/grey`, change only the material |
 | Object, character, logo in graffiti or TVs | write a scene: read `references/new-scene.md` and the recipe in `references/materials.md` |
 
 Be honest about the last row: a new object or character takes several review rounds. The dragon took seven.
+
+### Cut between worlds
+All `fly-*` scenes share one pose for the same second, so the dragon does not jump at a cut. Give each world its own stretch of the same clock, then join:
+
+```
+node render.mjs fly-ice --video --dur=4 --from=0 --to=60 --noenc --q=.5       # frames 0-59 at 30 fps
+node render.mjs fly-lava --video --dur=4 --from=60 --to=120 --noenc --q=.5    # frames 60-119
+```
+
+Frames are in `out/<scene>/frames/f_0000.png`. Copy each stretch into one new folder, keeping the numbers, then:
+`ffmpeg -framerate 30 -i all/f_%04d.png -c:v libx264 -crf 16 -pix_fmt yuv420p flight.mp4`
+
+Speed, height and camera of the flight are in `run`, at the top of `dragon/fly.js`. The body repeats every `run.P` seconds; the scenery is endless.
 
 ### Logo paths in practice
 1. Put the file inside the new scene folder and set `subject: { src: 'logo.svg' }`. Do not convert or redraw it.
@@ -81,5 +97,6 @@ node render.mjs <scene> --video --q=1        # out/<scene>.mp4 and out/<scene>_c
 - `render.mjs`: opens the scene, saves frames, encodes. All options are in its first lines.
 - `lib/accum.js`: every frame is the average of many passes: soft shadows, motion blur, depth of field, bloom, colour grade.
 - `lib/light.js`: tube light, wet surfaces and haze (GLSL). `lib/subject.js`: traces logos and words.
-- `dragon/flight.js` motion, `dragon/anatomy.js` shape. No material in them.
+- `dragon/fly.js` endless flight, `lib/worlds.js` its ten worlds, `lib/kit.js` turns the pose into solid geometry.
+- `dragon/flight.js` motion of the six films, `dragon/anatomy.js` shape. No material in them.
 - License: MIT. Keep the `LICENSE` file, with both names, in anything you pass on that contains this code.

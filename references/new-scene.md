@@ -31,5 +31,5 @@ Rules that keep it working:
 - **Object** (bottle, shoe, chair): build it from `LatheGeometry`, `ExtrudeGeometry`, `TubeGeometry`, boxes with rounded edges. Two or three correct proportions matter more than detail. Ask for a photo with the measures.
 - **Creature or character**: copy the method of the dragon. `dragon/flight.js` holds one curve and the timing, `dragon/anatomy.js` holds the shape in body coordinates, `scenes/*` holds only the material. For another long creature (snake, eel, koi, ribbon) change the anatomy and keep the flight. A walking or two-legged character needs its own pose function: say clearly that this takes many review rounds.
 
-## Dragon timing (seconds)
-Release 1.12, breath 2.95, roar 3.62, lunge 4.2, end 5. All six dragon films share it, so you can cut from one material to another in mid-flight. `--slow` stretches the hanging moment (6.8 s) while the camera circles.
+## Dragon timing (seconds), the six films
+Release 1.12, breath 2.95, roar 3.62, lunge 4.2, end 5. All six films share it, so you can cut from one material to another in mid-flight. `--slow` stretches the hanging moment (6.8 s) while the camera circles.

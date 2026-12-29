@@ -38,5 +38,13 @@ Read the recipe for the chosen material, then open the matching scene for the re
 - Render the subject to a texture, then let each screen show its own crop: `uv` of the set inside the whole wall. Add scanlines, a small colour offset, and a delay for each set.
 - Bezels, knobs and a glossy floor sell it. Snow on the screens that are off signal. To leave the wall: hide some sets, throw glass, and draw the real mesh in front.
 
+## The endless worlds (`lib/worlds.js`)
+Each world is one function: it builds the scenery once and returns `{ dragon(po, lp), grade }`.
+- **Lava**: Voronoi cells, dark crust and bright cracks, the same shader on skin and ground. Light only from the cracks.
+- **Ice**: clear shell over a blue back-face copy, bright rim, pale cracks. A sky with an aurora gives the colour of the reflections.
+- **Balloons**: metal foil with clearcoat, the body pinched every 0.72 m, folds only at the pinches. It needs an environment made of big soft lights.
+- **Stardust**: 150,000 points fixed to the triangles of the skin, additive, over an almost black body so the far side does not show through.
+- `scatter()` scenery repeats by itself. A single object needs `loop(mesh, period)`, a strip of ground or hills needs `strip(mesh, from, to)`.
+
 ## A new material
 Start from `scenes/grey` (dragon) or `scenes/logo-solid` (logo) and change only the material. Decide in this order: what reflects, what is the light source, what is the ground, what flies off when it moves.
